@@ -1,0 +1,85 @@
+:root {
+  /* Royal Brand Colors */
+  --saffron: #FF6B35;
+  --saffron-light: #FF8C5A;
+  --saffron-dark: #E85520;
+  --royal-blue: #1A237E;
+  --royal-blue-light: #283593;
+  --royal-blue-dark: #0D1454;
+  --gold: #FFD700;
+  --gold-light: #FFE44D;
+  --gold-dark: #CCA800;
+
+  /* Backgrounds */
+  --bg-primary: #0A0E27;
+  --bg-secondary: #0F1535;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-card-hover: rgba(255, 255, 255, 0.09);
+  --bg-sidebar: #0D1240;
+  --bg-glass: rgba(26, 35, 126, 0.25);
+  --bg-input: rgba(255, 255, 255, 0.08);
+
+  /* Text */
+  --text-primary: #F0F4FF;
+  --text-secondary: #A8B3CF;
+  --text-muted: #6B7A99;
+  --text-accent: #FF6B35;
+
+  /* Status Colors */
+  --success: #00E5A0;
+  --success-bg: rgba(0, 229, 160, 0.12);
+  --warning: #FFB547;
+  --warning-bg: rgba(255, 181, 71, 0.12);
+  --danger: #FF4D6D;
+  --danger-bg: rgba(255, 77, 109, 0.12);
+  --info: #4EA8DE;
+  --info-bg: rgba(78, 168, 222, 0.12);
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 107, 53, 0.5);
+  --border-focus: rgba(255, 107, 53, 0.9);
+
+  /* Gradients */
+  --gradient-royal: linear-gradient(135deg, #1A237E 0%, #0A0E27 100%);
+  --gradient-saffron: linear-gradient(135deg, #FF6B35 0%, #E85520 100%);
+  --gradient-gold: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+  --gradient-hero: linear-gradient(135deg, #0A0E27 0%, #1A237E 50%, #0A0E27 100%);
+  --gradient-card: linear-gradient(135deg, rgba(26,35,126,0.4) 0%, rgba(10,14,39,0.6) 100%);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.5);
+  --shadow-saffron: 0 8px 32px rgba(255, 107, 53, 0.3);
+  --shadow-gold: 0 4px 16px rgba(255, 215, 0, 0.25);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-primary: 'Inter', 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* Sidebar */
+  --sidebar-width: 240px;
+  --navbar-height: 64px;
+}

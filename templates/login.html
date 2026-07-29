@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Royal PG Hostel – Login</title>
+  <meta name="description" content="Find your perfect PG or Hostel across India. Login to Royal PG Hostel Finder."/>
+  <link rel="stylesheet" href="/static/css/variables.css"/>
+  <link rel="stylesheet" href="/static/css/login.css"/>
+  <link rel="icon" href="/static/images/logo.png" type="image/png"/>
+</head>
+<body>
+<div class="auth-page">
+  <!-- Animated Background -->
+  <div class="auth-bg">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+    <div class="auth-orb auth-orb-3"></div>
+  </div>
+
+  <!-- Left Branding Side -->
+  <div class="auth-left">
+    <div class="brand-section">
+      <div class="brand-logo-wrap">
+        <img src="/static/images/logo.png" alt="Royal PG Logo" class="brand-logo-img"/>
+        <div>
+          <div class="brand-name">Royal PG</div>
+          <div class="brand-tagline">Hostel Finder</div>
+        </div>
+      </div>
+
+      <h1 class="brand-headline">
+        Find Your <em>Perfect Home</em><br/>Away From Home
+      </h1>
+
+      <p class="brand-description">
+        India's smartest PG & Hostel discovery platform. Verified listings, real reviews,
+        and intelligent recommendations across 50+ cities.
+      </p>
+
+      <div class="brand-features">
+        <div class="feature-item">
+          <span class="feature-icon">🛡️</span>
+          <div class="feature-text">
+            <div class="title">Safety-First Listings</div>
+            <div class="sub">AI-powered safety scores on every PG</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🗺️</span>
+          <div class="feature-text">
+            <div class="title">Interactive Map View</div>
+            <div class="sub">See all PGs near your college or office</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">💬</span>
+          <div class="feature-text">
+            <div class="title">WhatsApp Enquiry</div>
+            <div class="sub">Connect directly with owners instantly</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🌐</span>
+          <div class="feature-text">
+            <div class="title">Multilingual Support</div>
+            <div class="sub">Available in Hindi, Tamil, Telugu & more</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Auth Panel -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <div class="auth-logo-small">
+          <img src="/static/images/logo.png" alt="Logo"/>
+          <span class="name">Royal PG</span>
+        </div>
+        <h2 class="auth-title" id="auth-heading">Welcome Back!</h2>
+        <p class="auth-subtitle" id="auth-subheading">Sign in to continue to Royal PG Hostel</p>
+      </div>
+
+      <!-- Tab Switch -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Login</button>
+        <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Error Message -->
+      <div class="auth-error" id="auth-error"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="float-group">
+          <input type="email" id="login-email" placeholder=" " required/>
+          <label>Email Address</label>
+          <span class="input-icon">✉️</span>
+        </div>
+        <div class="float-group">
+          <input type="password" id="login-password" placeholder=" " required/>
+          <label>Password</label>
+          <span class="input-icon" onclick="togglePassword('login-password', this)">👁️</span>
+        </div>
+        <button type="submit" class="auth-btn" id="login-btn">
+          <span>🔑</span> <span>Sign In</span>
+        </button>
+        <p style="text-align:center; margin-top:12px; font-size:13px; color:var(--text-muted);">
+          Don't have an account? <a href="#" onclick="switchTab('register')" style="color:var(--saffron);font-weight:600;">Register here</a>
+        </p>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" style="display:none;" onsubmit="handleRegister(event)">
+        <!-- Role Picker -->
+        <div class="role-picker">
+          <div class="role-card selected" id="role-student" onclick="selectRole('student')">
+            <div class="role-icon">🎓</div>
+            <div class="role-name">Student / Tenant</div>
+            <div class="role-desc">Find PGs near college</div>
+          </div>
+          <div class="role-card" id="role-owner" onclick="selectRole('owner')">
+            <div class="role-icon">🏠</div>
+            <div class="role-name">PG Owner</div>
+            <div class="role-desc">List your property</div>
+          </div>
+        </div>
+        <input type="hidden" id="selected-role" value="student"/>
+
+        <div class="float-group">
+          <input type="text" id="reg-name" placeholder=" " required/>
+          <label>Full Name</label>
+          <span class="input-icon">👤</span>
+        </div>
+        <div class="float-group">
+          <input type="email" id="reg-email" placeholder=" " required/>
+          <label>Email Address</label>
+          <span class="input-icon">✉️</span>
+        </div>
+        <div class="input-two-col">
+          <div class="float-group">
+            <input type="tel" id="reg-phone" placeholder=" "/>
+            <label>Phone (Optional)</label>
+          </div>
+          <div class="float-group">
+            <select id="reg-gender" style="padding:18px 16px 8px;">
+              <option value="">Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+            <label style="top:6px;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--saffron);">Gender</label>
+          </div>
+        </div>
+        <div class="input-two-col">
+          <div class="float-group">
+            <input type="text" id="reg-city" placeholder=" "/>
+            <label>City</label>
+          </div>
+          <div class="float-group" id="budget-field">
+            <input type="number" id="reg-budget" placeholder=" " min="1000" max="100000"/>
+            <label>Budget (₹/month)</label>
+          </div>
+        </div>
+        <div class="float-group">
+          <input type="password" id="reg-password" placeholder=" " required minlength="6"/>
+          <label>Password (min 6 chars)</label>
+          <span class="input-icon" onclick="togglePassword('reg-password', this)">👁️</span>
+        </div>
+        <button type="submit" class="auth-btn" id="register-btn">
+          <span>🚀</span> <span>Create Account</span>
+        </button>
+        <p style="text-align:center; margin-top:12px; font-size:13px; color:var(--text-muted);">
+          Already registered? <a href="#" onclick="switchTab('login')" style="color:var(--saffron);font-weight:600;">Login here</a>
+        </p>
+      </form>
+    </div>
+
+    <div class="auth-footer">
+      🇮🇳 Made for India &nbsp;·&nbsp; © 2024 Royal PG Hostel Finder
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/auth.js"></script>
+</body>
+</html>
